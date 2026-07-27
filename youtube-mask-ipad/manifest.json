@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "유튜브 추천목록 가리개 (자녀용·항상 차단)",
+  "version": "2.0.0",
+  "default_locale": "ko",
+  "description": "자녀용 아이패드 전용. 영상 시청 화면의 오른쪽 추천 목록을 설치 즉시 항상 가립니다. 켜고 끄는 팝업·해제 화면이 없습니다.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "추천목록 항상 차단 (자녀용)",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://www.youtube.com/*", "*://m.youtube.com/*"],
+      "css": ["hide.css"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}

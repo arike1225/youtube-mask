@@ -1,0 +1,101 @@
+/* ============================================================
+   유튜브 추천목록 가리개
+   html 요소에 붙는 클래스로 각 기능을 켜고 끕니다.
+   ============================================================ */
+
+/* ---------- 1. 오른쪽 추천 목록(사이드바) ----------
+   ⚠️ 창을 줄이면(1열 레이아웃) 유튜브가 추천 목록을 #secondary 밖(#primary/#below)
+   으로 옮깁니다. 그래서 #secondary 뿐 아니라 ytd-watch-next-secondary-results-renderer
+   를 '부모와 상관없이' 단독으로도 숨겨야 창 크기와 무관하게 가려집니다. (검증 완료) */
+html.ysc-hide-sidebar #secondary.ytd-watch-flexy,
+html.ysc-hide-sidebar #secondary-inner.ytd-watch-flexy,
+html.ysc-hide-sidebar #related.ytd-watch-flexy,
+html.ysc-hide-sidebar ytd-watch-next-secondary-results-renderer,
+html.ysc-hide-sidebar ytd-compact-video-renderer,
+html.ysc-hide-sidebar ytd-item-section-renderer.ytd-watch-next-secondary-results-renderer {
+  display: none !important;
+}
+
+/* 모바일 웹(m.youtube.com) 대응 */
+html.ysc-hide-sidebar ytm-watch .related-chips-slot-wrapper,
+html.ysc-hide-sidebar ytm-item-section-renderer[section-identifier="related-items"] {
+  display: none !important;
+}
+
+/* 사이드바를 숨겨도 채팅/트랜스크립트 패널은 계속 쓸 수 있게 되돌립니다 */
+html.ysc-hide-sidebar #chat.ytd-watch-flexy,
+html.ysc-hide-sidebar #chat-container.ytd-watch-flexy,
+html.ysc-hide-sidebar ytd-live-chat-frame,
+html.ysc-hide-sidebar ytd-engagement-panel-section-list-renderer[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"] {
+  display: block !important;
+}
+html.ysc-hide-sidebar.ysc-panel-open #secondary.ytd-watch-flexy,
+html.ysc-hide-sidebar.ysc-panel-open #secondary-inner.ytd-watch-flexy {
+  display: block !important;
+}
+
+/* ---------- 부모 잠금: 채팅/자막 패널 예외까지 무시하고 완전 차단 ---------- */
+html.ysc-locked.ysc-hide-sidebar #secondary.ytd-watch-flexy,
+html.ysc-locked.ysc-hide-sidebar #secondary-inner.ytd-watch-flexy,
+html.ysc-locked.ysc-hide-sidebar #related.ytd-watch-flexy {
+  display: none !important;
+}
+
+/* ---------- 안전장치: 재생 중인 영상(플레이어)은 어떤 경우에도 가리지 않음 ----------
+   추천 목록을 숨기는 규칙이 실수로/유튜브 구조 변경으로 영상까지 가리는 일이 없도록,
+   플레이어와 <video> 를 항상 보이도록 강제합니다. */
+html[class*="ysc-"] #player.ytd-watch-flexy,
+html[class*="ysc-"] #player-container.ytd-watch-flexy,
+html[class*="ysc-"] #player-container-outer.ytd-watch-flexy,
+html[class*="ysc-"] #player-container-inner.ytd-watch-flexy {
+  display: block !important;
+}
+html[class*="ysc-"] #movie_player,
+html[class*="ysc-"] .html5-video-player,
+html[class*="ysc-"] video.html5-main-video {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* ---------- 2. 남은 공간만큼 영상 키우기 ---------- */
+html.ysc-expand ytd-watch-flexy:not([theater]):not([fullscreen]) {
+  --ytd-watch-flexy-sidebar-width: 0px !important;
+  --ytd-watch-flexy-sidebar-min-width: 0px !important;
+  --ytd-watch-flexy-max-player-width: calc(100vw - 48px) !important;
+  --ytd-watch-flexy-min-player-width: 0px !important;
+  --ytd-watch-flexy-max-player-height: calc(100vh - 172px) !important;
+}
+
+html.ysc-expand ytd-watch-flexy:not([theater]):not([fullscreen]) #columns.ytd-watch-flexy,
+html.ysc-expand ytd-watch-flexy:not([theater]):not([fullscreen]) #primary.ytd-watch-flexy,
+html.ysc-expand ytd-watch-flexy:not([theater]):not([fullscreen]) #primary-inner.ytd-watch-flexy,
+html.ysc-expand ytd-watch-flexy:not([theater]):not([fullscreen]) #player-container-outer.ytd-watch-flexy,
+html.ysc-expand ytd-watch-flexy:not([theater]):not([fullscreen]) #player-container-inner.ytd-watch-flexy {
+  max-width: none !important;
+  width: auto !important;
+}
+
+html.ysc-expand ytd-watch-flexy:not([theater]):not([fullscreen]) #primary.ytd-watch-flexy {
+  padding-right: 24px !important;
+}
+
+/* ---------- 3. 영상 위에 뜨는 추천 (끝화면 · 카드) ---------- */
+html.ysc-hide-endscreen .html5-endscreen,
+html.ysc-hide-endscreen .ytp-endscreen-content,
+html.ysc-hide-endscreen .ytp-ce-element,
+html.ysc-hide-endscreen .ytp-ce-video,
+html.ysc-hide-endscreen .ytp-ce-playlist,
+html.ysc-hide-endscreen .ytp-autonav-endscreen-upnext-container,
+html.ysc-hide-endscreen .ytp-suggestion-set {
+  display: none !important;
+}
+
+/* ---------- 4. 일시정지했을 때 뜨는 추천 ---------- */
+html.ysc-hide-pause .ytp-pause-overlay,
+html.ysc-hide-pause .ytp-pause-overlay-container,
+html.ysc-hide-pause .ytp-scroll-min.ytp-pause-overlay {
+  display: none !important;
+}
+
+/* 홈/검색 등 시청 페이지가 아닌 곳에서는 content.js 가 클래스를 붙이지 않으므로
+   아무것도 가리지 않습니다. (첫 화면 추천 피드는 건드리지 않습니다.) */

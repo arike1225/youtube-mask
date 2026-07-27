@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>추천목록 가리개</title>
+<style>
+  :root {
+    --ink: #191216;
+    --stage: #221A1F;
+    --edge: #3A2B32;
+    --paper: #F3ECE4;
+    --muted: #9C888F;
+    --brass: #D8A33C;
+    --brass-deep: #6E5220;
+    --danger: #E4574C;
+    --ok: #4FB477;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    width: 320px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+      "Segoe UI Variable Text", "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { padding: 18px 18px 14px; }
+
+  .eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .22em;
+    color: var(--brass);
+    margin: 0 0 8px;
+  }
+
+  h1 {
+    margin: 0 0 16px;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -.03em;
+    line-height: 1.3;
+  }
+
+  /* ---------- 미리보기 ---------- */
+  .preview {
+    position: relative;
+    display: flex;
+    gap: 6px;
+    height: 104px;
+    padding: 8px;
+    border: 1px solid var(--edge);
+    border-radius: 8px;
+    background: var(--stage);
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+
+  .preview .player {
+    flex: 1 1 auto;
+    border-radius: 4px;
+    background: #100C0E;
+    border: 1px solid #2E2126;
+    transition: flex-basis .32s cubic-bezier(.4, 0, .2, 1);
+    display: grid;
+    place-items: center;
+  }
+
+  .preview .player::after {
+    content: "";
+    width: 18px;
+    height: 18px;
+    clip-path: polygon(20% 8%, 20% 92%, 92% 50%);
+    background: #4A3840;
+  }
+
+  .preview .rail {
+    position: relative;
+    flex: 0 0 84px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    transition: flex-basis .32s cubic-bezier(.4, 0, .2, 1);
+  }
+
+  .preview .rail i {
+    display: block;
+    flex: 1;
+    border-radius: 3px;
+    background: #33252B;
+  }
+
+  .curtain {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 100px;
+    transform: translateY(-102%);
+    transition: transform .34s cubic-bezier(.4, 0, .2, 1);
+    background:
+      repeating-linear-gradient(135deg,
+        rgba(0, 0, 0, .16) 0 3px,
+        transparent 3px 8px),
+      linear-gradient(180deg, var(--brass), var(--brass-deep));
+    border-left: 1px solid rgba(0, 0, 0, .35);
+  }
+
+  .curtain::after {
+    content: "가림";
+    position: absolute;
+    inset: auto 0 10px 0;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .2em;
+    color: rgba(25, 18, 22, .78);
+  }
+
+  .preview.is-hidden .curtain { transform: translateY(0); }
+  .preview.is-expanded .rail { flex-basis: 0; }
+  .preview.is-locked .curtain::after { content: "🔒 잠금"; }
+
+  /* ---------- 설정 목록 ---------- */
+  .rows { border-top: 1px solid var(--edge); }
+
+  .row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    padding: 13px 0;
+    border: 0;
+    border-bottom: 1px solid var(--edge);
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .row:focus-visible {
+    outline: 2px solid var(--brass);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  .row .text { flex: 1; min-width: 0; }
+
+  .row .label {
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+  }
+
+  .row .desc {
+    margin-top: 3px;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .row[disabled] { cursor: default; }
+  .row[disabled] .label, .row[disabled] .desc { opacity: .42; }
+
+  .switch {
+    flex: 0 0 auto;
+    margin-top: 2px;
+    width: 34px;
+    height: 20px;
+    border-radius: 10px;
+    background: #3A2B32;
+    position: relative;
+    transition: background .18s ease;
+  }
+
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #8E7C82;
+    transition: transform .18s ease, background .18s ease;
+  }
+
+  .row[aria-checked="true"] .switch { background: var(--brass-deep); }
+  .row[aria-checked="true"] .switch::after {
+    transform: translateX(14px);
+    background: var(--brass);
+  }
+
+  /* ---------- 부모 잠금 영역 ---------- */
+  .lock {
+    margin-top: 16px;
+    padding: 14px;
+    border: 1px solid var(--edge);
+    border-radius: 10px;
+    background: var(--stage);
+  }
+
+  .lock .head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .lock .head .tag {
+    margin-left: auto;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+  .lock .head .tag.off { background: #3A2B32; color: var(--muted); }
+  .lock .head .tag.on  { background: rgba(228,87,76,.16); color: var(--danger); }
+
+  .lock .hint {
+    font-size: 11px;
+    line-height: 1.55;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+
+  .field { margin-bottom: 9px; }
+  .field label {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .field input {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid var(--edge);
+    border-radius: 7px;
+    background: var(--ink);
+    color: var(--paper);
+    font: inherit;
+    font-size: 14px;
+    letter-spacing: .2em;
+  }
+  .field input:focus { outline: 2px solid var(--brass); outline-offset: 1px; }
+
+  .checkline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--paper);
+    margin: 4px 0 12px;
+    cursor: pointer;
+  }
+  .checkline input { width: 16px; height: 16px; accent-color: var(--brass); }
+
+  .btn {
+    width: 100%;
+    padding: 11px;
+    border: 0;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: filter .15s ease;
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .btn.primary { background: var(--brass); color: #241a09; }
+  .btn.unlock  { background: var(--ok); color: #06210f; }
+
+  .msg {
+    min-height: 15px;
+    margin-top: 9px;
+    font-size: 11.5px;
+    line-height: 1.5;
+    text-align: center;
+  }
+  .msg.err { color: var(--danger); }
+  .msg.ok  { color: var(--ok); }
+
+  /* 잠금 상태에서는 설정 목록을 숨기고 해제 화면만 보여줍니다 */
+  body.is-locked #rows,
+  body.is-locked #lockSetup { display: none; }
+  body:not(.is-locked) #lockUnlock { display: none; }
+
+  footer {
+    padding: 12px 18px 16px;
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  footer kbd {
+    font-family: inherit;
+    font-size: 10.5px;
+    padding: 1px 5px;
+    border: 1px solid var(--edge);
+    border-radius: 4px;
+    color: var(--paper);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="eyebrow">YOUTUBE</p>
+    <h1 id="title">보던 영상만 남기기</h1>
+
+    <div class="preview" id="preview" aria-hidden="true">
+      <div class="player"></div>
+      <div class="rail"><i></i><i></i><i></i><i></i></div>
+      <div class="curtain"></div>
+    </div>
+
+    <div class="rows" id="rows">
+      <button class="row" type="button" role="switch" data-key="hideSidebar">
+        <span class="text">
+          <span class="label">오른쪽 추천 목록 가리기</span>
+          <span class="desc">영상 옆에 줄줄이 뜨는 다음 영상 목록을 덮습니다.</span>
+        </span>
+        <span class="switch"></span>
+      </button>
+
+      <button class="row" type="button" role="switch" data-key="expandPlayer">
+        <span class="text">
+          <span class="label">빈자리만큼 영상 키우기</span>
+          <span class="desc">가려진 자리를 영상이 채웁니다.</span>
+        </span>
+        <span class="switch"></span>
+      </button>
+
+      <button class="row" type="button" role="switch" data-key="hideEndscreen">
+        <span class="text">
+          <span class="label">영상 끝 추천 화면 가리기</span>
+          <span class="desc">재생이 끝나면 뜨는 썸네일 격자와 화면 속 카드를 덮습니다.</span>
+        </span>
+        <span class="switch"></span>
+      </button>
+
+      <button class="row" type="button" role="switch" data-key="hidePause">
+        <span class="text">
+          <span class="label">일시정지 추천 가리기</span>
+          <span class="desc">멈췄을 때 영상 위로 올라오는 추천을 덮습니다.</span>
+        </span>
+        <span class="switch"></span>
+      </button>
+    </div>
+
+    <!-- 부모 잠금: 설정하기 (잠금 해제 상태에서 보임) -->
+    <div class="lock" id="lockSetup">
+      <div class="head">
+        <span>🔐 부모 잠금</span>
+        <span class="tag off">꺼짐</span>
+      </div>
+      <p class="hint">잠금을 켜면 추천 목록 가리기가 <b>강제로 유지</b>되고, 자녀는 PIN 없이 끄거나 설정을 바꿀 수 없습니다.</p>
+      <div class="field">
+        <label for="pin1">PIN 만들기 (숫자 4자리 이상)</label>
+        <input id="pin1" type="password" inputmode="numeric" autocomplete="off" placeholder="••••" maxlength="12" />
+      </div>
+      <div class="field">
+        <label for="pin2">PIN 다시 입력</label>
+        <input id="pin2" type="password" inputmode="numeric" autocomplete="off" placeholder="••••" maxlength="12" />
+      </div>
+      <button class="btn primary" id="lockBtn" type="button">잠금 켜기</button>
+      <div class="msg" id="setupMsg"></div>
+    </div>
+
+    <!-- 부모 잠금: 해제하기 (잠금 상태에서 보임) -->
+    <div class="lock" id="lockUnlock">
+      <div class="head">
+        <span>🔒 부모 잠금 켜짐</span>
+        <span class="tag on">차단 중</span>
+      </div>
+      <p class="hint">현재 추천 목록이 강제로 차단되고 있습니다. 잠금을 해제하려면 부모 PIN을 입력하세요.</p>
+      <div class="field">
+        <label for="pinUnlock">부모 PIN</label>
+        <input id="pinUnlock" type="password" inputmode="numeric" autocomplete="off" placeholder="••••" maxlength="12" />
+      </div>
+      <button class="btn unlock" id="unlockBtn" type="button">잠금 해제</button>
+      <div class="msg" id="unlockMsg"></div>
+    </div>
+  </div>
+
+  <footer id="footer">
+    <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>H</kbd> 로 추천 목록 가리기를 바로 켜고 끕니다.
+    채팅·자막 패널을 열면 그 자리는 다시 보입니다.
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

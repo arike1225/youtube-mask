@@ -1,0 +1,77 @@
+/* ============================================================
+   유튜브 추천목록 가리개 (자녀용 아이패드 전용)
+   content.js 가 시청 페이지에서 <html> 에 .ysc-on 을 붙이면
+   아래 규칙이 항상 적용됩니다. 끄는 방법은 제공하지 않습니다.
+   ============================================================ */
+
+/* ---------- 1. 오른쪽 추천 목록(사이드바) — 항상 완전 차단 ----------
+   ⚠️ 창 축소(1열)시 유튜브가 추천 목록을 #secondary 밖으로 옮기므로,
+   ytd-watch-next-secondary-results-renderer 를 단독으로도 숨깁니다. (검증 완료) */
+html.ysc-on #secondary.ytd-watch-flexy,
+html.ysc-on #secondary-inner.ytd-watch-flexy,
+html.ysc-on #related.ytd-watch-flexy,
+html.ysc-on ytd-watch-next-secondary-results-renderer,
+html.ysc-on ytd-compact-video-renderer,
+html.ysc-on ytd-item-section-renderer.ytd-watch-next-secondary-results-renderer {
+  display: none !important;
+}
+
+/* 모바일 웹(m.youtube.com) 대응 */
+html.ysc-on ytm-watch .related-chips-slot-wrapper,
+html.ysc-on ytm-item-section-renderer[section-identifier="related-items"] {
+  display: none !important;
+}
+
+/* ---------- 안전장치: 재생 중인 영상(플레이어)은 어떤 경우에도 가리지 않음 ---------- */
+html[class*="ysc-"] #player.ytd-watch-flexy,
+html[class*="ysc-"] #player-container.ytd-watch-flexy,
+html[class*="ysc-"] #player-container-outer.ytd-watch-flexy,
+html[class*="ysc-"] #player-container-inner.ytd-watch-flexy {
+  display: block !important;
+}
+html[class*="ysc-"] #movie_player,
+html[class*="ysc-"] .html5-video-player,
+html[class*="ysc-"] video.html5-main-video {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* ---------- 2. 남은 공간만큼 영상 키우기 ---------- */
+html.ysc-on ytd-watch-flexy:not([theater]):not([fullscreen]) {
+  --ytd-watch-flexy-sidebar-width: 0px !important;
+  --ytd-watch-flexy-sidebar-min-width: 0px !important;
+  --ytd-watch-flexy-max-player-width: calc(100vw - 48px) !important;
+  --ytd-watch-flexy-min-player-width: 0px !important;
+  --ytd-watch-flexy-max-player-height: calc(100vh - 172px) !important;
+}
+
+html.ysc-on ytd-watch-flexy:not([theater]):not([fullscreen]) #columns.ytd-watch-flexy,
+html.ysc-on ytd-watch-flexy:not([theater]):not([fullscreen]) #primary.ytd-watch-flexy,
+html.ysc-on ytd-watch-flexy:not([theater]):not([fullscreen]) #primary-inner.ytd-watch-flexy,
+html.ysc-on ytd-watch-flexy:not([theater]):not([fullscreen]) #player-container-outer.ytd-watch-flexy,
+html.ysc-on ytd-watch-flexy:not([theater]):not([fullscreen]) #player-container-inner.ytd-watch-flexy {
+  max-width: none !important;
+  width: auto !important;
+}
+
+html.ysc-on ytd-watch-flexy:not([theater]):not([fullscreen]) #primary.ytd-watch-flexy {
+  padding-right: 24px !important;
+}
+
+/* ---------- 3. 영상 위에 뜨는 추천 (끝화면 · 카드) ---------- */
+html.ysc-on .html5-endscreen,
+html.ysc-on .ytp-endscreen-content,
+html.ysc-on .ytp-ce-element,
+html.ysc-on .ytp-ce-video,
+html.ysc-on .ytp-ce-playlist,
+html.ysc-on .ytp-autonav-endscreen-upnext-container,
+html.ysc-on .ytp-suggestion-set {
+  display: none !important;
+}
+
+/* ---------- 4. 일시정지했을 때 뜨는 추천 ---------- */
+html.ysc-on .ytp-pause-overlay,
+html.ysc-on .ytp-pause-overlay-container,
+html.ysc-on .ytp-scroll-min.ytp-pause-overlay {
+  display: none !important;
+}
