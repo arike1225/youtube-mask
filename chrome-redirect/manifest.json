@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "유튜브 도파민 지킴이 연결기",
+  "version": "1.1.0",
+  "description": "크롬에서 유튜브에 들어가면 '유튜브 도파민 지킴이' 앱으로 대신 열고, 그 탭은 닫습니다.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwwTmU7xscsqMz8JJw0IidwgaQ2DVhVoOld5sxhITkFW8TajZGlg9FR4k2gLAhes4k6AxxzPgFmb73Yrgs/FVmV+3EzH2IpPvR3AffvTTjKJvCP6mRS0ezJPsK3848m27dj8tzvNSZhJEqdQhTk4S9qyNni9ZfaX/2Hzt2gudToxbYa4FfaTfyk08a+YOvBV+D+US9JmUcU+g/GMWKEIoBp/X+qTZ/o7S32k6J4wOkbpwteqOPuOnwK1MUswxjf1yth2osV+brQWH9/jaTiF7naW1d8FkepGytPLeRXhSnRVfuRHDnlyEwBnKH7YtN6z5ejd4E5U7+7w4A86/OzQHZQIDAQAB",
+  "permissions": ["nativeMessaging", "tabs"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

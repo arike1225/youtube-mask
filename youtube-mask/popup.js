@@ -3,6 +3,7 @@ const DEFAULTS = {
   expandPlayer: true,
   hideEndscreen: true,
   hidePause: true,
+  blockShortsScroll: true,
   locked: false,
   pinHash: ''
 };
@@ -83,10 +84,11 @@ document.getElementById('lockBtn').addEventListener('click', async () => {
   await set({
     locked: true,
     pinHash,
-    // 잠금과 동시에 가리기를 확실히 켬
+    // 잠금과 동시에 Curtain을 확실히 켬
     hideSidebar: true,
     hideEndscreen: true,
-    hidePause: true
+    hidePause: true,
+    blockShortsScroll: true
   });
   document.getElementById('pin1').value = '';
   document.getElementById('pin2').value = '';

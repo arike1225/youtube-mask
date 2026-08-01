@@ -4,3 +4,11 @@ files.zip
 # 빌드 산출물 — 소스에서 재생성 가능하므로 저장소에 포함하지 않음
 youtube-mask-windows.zip
 youtube-mask-ipad.zip
+chrome-redirect.zip
+
+# Windows 앱 빌드 중간 산출물 (dist/ 는 바로 쓸 수 있도록 저장소에 포함합니다)
+windows-app/obj/
+windows-app/lib/
+
+# 크롬 연결 설치 스크립트가 이 PC 경로로 만들어 내는 파일
+dist/com.youtubemask.launcher.json

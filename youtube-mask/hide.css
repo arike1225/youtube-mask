@@ -1,12 +1,12 @@
 /* ============================================================
-   유튜브 추천목록 가리개
+   유튜브 추천목록 Curtain
    html 요소에 붙는 클래스로 각 기능을 켜고 끕니다.
    ============================================================ */
 
 /* ---------- 1. 오른쪽 추천 목록(사이드바) ----------
    ⚠️ 창을 줄이면(1열 레이아웃) 유튜브가 추천 목록을 #secondary 밖(#primary/#below)
    으로 옮깁니다. 그래서 #secondary 뿐 아니라 ytd-watch-next-secondary-results-renderer
-   를 '부모와 상관없이' 단독으로도 숨겨야 창 크기와 무관하게 가려집니다. (검증 완료) */
+   를 '상위 요소와 상관없이' 단독으로도 숨겨야 창 크기와 무관하게 가려집니다. (검증 완료) */
 html.ysc-hide-sidebar #secondary.ytd-watch-flexy,
 html.ysc-hide-sidebar #secondary-inner.ytd-watch-flexy,
 html.ysc-hide-sidebar #related.ytd-watch-flexy,
@@ -34,7 +34,7 @@ html.ysc-hide-sidebar.ysc-panel-open #secondary-inner.ytd-watch-flexy {
   display: block !important;
 }
 
-/* ---------- 부모 잠금: 채팅/자막 패널 예외까지 무시하고 완전 차단 ---------- */
+/* ---------- 잠금: 채팅/자막 패널 예외까지 무시하고 완전 차단 ---------- */
 html.ysc-locked.ysc-hide-sidebar #secondary.ytd-watch-flexy,
 html.ysc-locked.ysc-hide-sidebar #secondary-inner.ytd-watch-flexy,
 html.ysc-locked.ysc-hide-sidebar #related.ytd-watch-flexy {
@@ -95,6 +95,40 @@ html.ysc-hide-pause .ytp-pause-overlay,
 html.ysc-hide-pause .ytp-pause-overlay-container,
 html.ysc-hide-pause .ytp-scroll-min.ytp-pause-overlay {
   display: none !important;
+}
+
+/* ---------- 5. 쇼츠(Shorts): 연속 시청 막기 ----------
+   쇼츠를 보기 시작하면 위/아래로 넘겨 다음 영상으로 가지 못하게 합니다.
+   ● 넘기기 버튼(↑/↓)을 없애고, 쇼츠 컨테이너의 스크롤을 잠급니다.
+   ● 휠·키보드·스와이프 차단은 content.js 가 함께 처리합니다.
+   ● 홈이나 검색 결과에 섞여 나오는 쇼츠 목록은 건드리지 않습니다. */
+html.ysc-shorts-lock ytd-shorts #navigation-button-down,
+html.ysc-shorts-lock ytd-shorts #navigation-button-up,
+html.ysc-shorts-lock ytd-shorts .navigation-container.ytd-shorts {
+  display: none !important;
+}
+
+html.ysc-shorts-lock ytd-shorts,
+html.ysc-shorts-lock ytd-shorts #shorts-container,
+html.ysc-shorts-lock ytd-shorts #shorts-inner-container {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+  touch-action: none !important;
+}
+
+/* 모바일 웹(m.youtube.com) 쇼츠 */
+html.ysc-shorts-lock ytm-shorts-container,
+html.ysc-shorts-lock .reel-video-in-sequence {
+  overflow: hidden !important;
+  touch-action: none !important;
+}
+
+/* 안전장치: 쇼츠 영상 자체는 어떤 경우에도 가리지 않습니다. */
+html.ysc-shorts-lock ytd-reel-video-renderer[is-active],
+html.ysc-shorts-lock ytd-shorts .html5-video-player,
+html.ysc-shorts-lock ytd-shorts video.html5-main-video {
+  visibility: visible !important;
+  opacity: 1 !important;
 }
 
 /* 홈/검색 등 시청 페이지가 아닌 곳에서는 content.js 가 클래스를 붙이지 않으므로

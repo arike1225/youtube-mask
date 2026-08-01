@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8" />
-<title>추천목록 가리개</title>
+<title>추천목록 Curtain</title>
 <style>
   :root {
     --ink: #191216;
@@ -197,7 +197,7 @@
     background: var(--brass);
   }
 
-  /* ---------- 부모 잠금 영역 ---------- */
+  /* ---------- 잠금 영역 ---------- */
   .lock {
     margin-top: 16px;
     padding: 14px;
@@ -329,7 +329,7 @@
     <div class="rows" id="rows">
       <button class="row" type="button" role="switch" data-key="hideSidebar">
         <span class="text">
-          <span class="label">오른쪽 추천 목록 가리기</span>
+          <span class="label">오른쪽 추천 목록 Curtain</span>
           <span class="desc">영상 옆에 줄줄이 뜨는 다음 영상 목록을 덮습니다.</span>
         </span>
         <span class="switch"></span>
@@ -345,7 +345,7 @@
 
       <button class="row" type="button" role="switch" data-key="hideEndscreen">
         <span class="text">
-          <span class="label">영상 끝 추천 화면 가리기</span>
+          <span class="label">영상 끝 추천 화면 Curtain</span>
           <span class="desc">재생이 끝나면 뜨는 썸네일 격자와 화면 속 카드를 덮습니다.</span>
         </span>
         <span class="switch"></span>
@@ -353,20 +353,28 @@
 
       <button class="row" type="button" role="switch" data-key="hidePause">
         <span class="text">
-          <span class="label">일시정지 추천 가리기</span>
+          <span class="label">일시정지 추천 Curtain</span>
           <span class="desc">멈췄을 때 영상 위로 올라오는 추천을 덮습니다.</span>
+        </span>
+        <span class="switch"></span>
+      </button>
+
+      <button class="row" type="button" role="switch" data-key="blockShortsScroll">
+        <span class="text">
+          <span class="label">쇼츠 연속 시청 막기</span>
+          <span class="desc">쇼츠를 보는 중 위·아래로 넘겨 다음 쇼츠로 가는 것을 막습니다. 목록에서 고르는 것은 그대로입니다.</span>
         </span>
         <span class="switch"></span>
       </button>
     </div>
 
-    <!-- 부모 잠금: 설정하기 (잠금 해제 상태에서 보임) -->
+    <!-- 잠금: 설정하기 (잠금 해제 상태에서 보임) -->
     <div class="lock" id="lockSetup">
       <div class="head">
-        <span>🔐 부모 잠금</span>
+        <span>🔐 잠금</span>
         <span class="tag off">꺼짐</span>
       </div>
-      <p class="hint">잠금을 켜면 추천 목록 가리기가 <b>강제로 유지</b>되고, 자녀는 PIN 없이 끄거나 설정을 바꿀 수 없습니다.</p>
+      <p class="hint">잠금을 켜면 추천 목록 Curtain이 <b>강제로 유지</b>되고, 자녀는 PIN 없이 끄거나 설정을 바꿀 수 없습니다.</p>
       <div class="field">
         <label for="pin1">PIN 만들기 (숫자 4자리 이상)</label>
         <input id="pin1" type="password" inputmode="numeric" autocomplete="off" placeholder="••••" maxlength="12" />
@@ -379,15 +387,15 @@
       <div class="msg" id="setupMsg"></div>
     </div>
 
-    <!-- 부모 잠금: 해제하기 (잠금 상태에서 보임) -->
+    <!-- 잠금: 해제하기 (잠금 상태에서 보임) -->
     <div class="lock" id="lockUnlock">
       <div class="head">
-        <span>🔒 부모 잠금 켜짐</span>
+        <span>🔒 잠금 켜짐</span>
         <span class="tag on">차단 중</span>
       </div>
-      <p class="hint">현재 추천 목록이 강제로 차단되고 있습니다. 잠금을 해제하려면 부모 PIN을 입력하세요.</p>
+      <p class="hint">현재 추천 목록이 강제로 차단되고 있습니다. 잠금을 해제하려면 PIN을 입력하세요.</p>
       <div class="field">
-        <label for="pinUnlock">부모 PIN</label>
+        <label for="pinUnlock">PIN</label>
         <input id="pinUnlock" type="password" inputmode="numeric" autocomplete="off" placeholder="••••" maxlength="12" />
       </div>
       <button class="btn unlock" id="unlockBtn" type="button">잠금 해제</button>
@@ -396,7 +404,7 @@
   </div>
 
   <footer id="footer">
-    <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>H</kbd> 로 추천 목록 가리기를 바로 켜고 끕니다.
+    <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>H</kbd> 로 추천 목록 Curtain을 바로 켜고 끕니다.
     채팅·자막 패널을 열면 그 자리는 다시 보입니다.
   </footer>
 

@@ -1,5 +1,5 @@
-/* 단축키(기본 Alt+Shift+H)로 가리개를 켜고 끕니다.
-   단, 부모 잠금(locked)이 켜져 있으면 무시합니다. */
+/* 단축키(기본 Alt+Shift+H)로 Curtain을 켜고 끕니다.
+   단, 잠금(locked)이 켜져 있으면 무시합니다. */
 
 chrome.commands.onCommand.addListener((command) => {
   if (command !== 'toggle-sidebar') return;
