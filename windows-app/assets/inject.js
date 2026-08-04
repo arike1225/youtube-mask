@@ -208,16 +208,21 @@
   window.addEventListener('keydown', onKey, true);
   window.addEventListener('keyup', onKey, true);
 
-  // 채팅·자막 패널이 열리면 그 자리는 되살립니다(잠금 중에는 hide.css 가 무시).
+  // 채팅·자막·Gemini(Ask) 패널이 열리면 그 자리는 되살립니다.
+  // 패널이 #secondary 밖(1열 레이아웃 등)에 붙는 경우도 있어 페이지 전체에서 찾습니다.
+  // 자리가 되살아나도 추천 목록 자체는 hide.css 가 계속 가리므로 잠금 중에도 안전합니다.
   var PANEL_SELECTOR =
-    'ytd-live-chat-frame, ytd-engagement-panel-section-list-renderer[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"]';
+    'ytd-live-chat-frame:not([collapsed]), ytd-engagement-panel-section-list-renderer[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"]';
 
   function syncPanelState() {
     var root = document.documentElement;
     if (!root || !isWatchPage()) return;
-    var secondary = document.querySelector('#secondary.ytd-watch-flexy');
-    var hasPanel = !!(secondary && secondary.querySelector(PANEL_SELECTOR));
+    var hasPanel = !!document.querySelector(PANEL_SELECTOR);
+    if (root.classList.contains('ysc-panel-open') === hasPanel) return;
     root.classList.toggle('ysc-panel-open', hasPanel);
+    // 패널이 열리고 닫힐 때 영상 확대가 켜졌다 꺼지므로, 바뀐 크기에 맞춰
+    // 유튜브가 패널 높이를 다시 계산하도록 알려 줍니다(잘림 방지).
+    try { window.dispatchEvent(new Event('resize')); } catch (e) {}
   }
 
   var panelsWatched = false;

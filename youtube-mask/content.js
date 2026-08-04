@@ -159,17 +159,21 @@ window.addEventListener('touchmove', onScrollGesture, CAPTURE);
 window.addEventListener('keydown', onKey, true);
 window.addEventListener('keyup', onKey, true);
 
-// 채팅·자막 패널이 열리면 사이드바 자리를 잠시 되살립니다.
-// 단, 잠금 중에는 되살리지 않습니다(hide.css 의 ysc-locked 규칙이 우선).
+// 채팅·자막·Gemini(Ask) 패널이 열리면 사이드바 자리를 잠시 되살립니다.
+// 패널이 #secondary 밖(1열 레이아웃 등)에 붙는 경우도 있으므로 페이지 전체에서 찾습니다.
+// 자리가 되살아나도 추천 목록 자체는 hide.css 가 계속 가리므로 잠금 중에도 안전합니다.
 const PANEL_SELECTOR =
-  'ytd-live-chat-frame, ytd-engagement-panel-section-list-renderer[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"]';
+  'ytd-live-chat-frame:not([collapsed]), ytd-engagement-panel-section-list-renderer[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"]';
 
 function syncPanelState() {
   const root = document.documentElement;
   if (!root || !isWatchPage()) return;
-  const secondary = document.querySelector('#secondary.ytd-watch-flexy');
-  const hasPanel = !!(secondary && secondary.querySelector(PANEL_SELECTOR));
+  const hasPanel = !!document.querySelector(PANEL_SELECTOR);
+  if (root.classList.contains('ysc-panel-open') === hasPanel) return;
   root.classList.toggle('ysc-panel-open', hasPanel);
+  // 패널이 열리고 닫힐 때 영상 확대가 켜졌다 꺼지므로, 바뀐 크기에 맞춰
+  // 유튜브가 패널 높이를 다시 계산하도록 알려 줍니다(잘림 방지).
+  window.dispatchEvent(new Event('resize'));
 }
 
 function watchPanels() {
